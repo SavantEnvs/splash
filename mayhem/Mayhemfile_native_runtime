@@ -1,0 +1,11 @@
+project: savantenvs/splash
+target: native_runtime
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/native_runtime/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_native_runtime
+    libfuzzer: true
+    timeout: 5
